@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-base: #050510;
+  --bg-surface: #0d0d1e;
+  --purple: #7c3aed;
+  --cyan: #06b6d4;
+  --font-inter: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: #e2e8f0;
+  font-family: var(--font-inter);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.35); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.6); }
+
+/* Text selection */
+::selection { background: rgba(124, 58, 237, 0.35); color: white; }
+
+/* ── Confetti animation ── */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti-fall linear forwards;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ── Glow pulse ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(124, 58, 237, 0.3); }
+  50%       { box-shadow: 0 0 20px rgba(124, 58, 237, 0.7), 0 0 40px rgba(6, 182, 212, 0.2); }
+}
+
+.glow-purple { animation: glow-pulse 2s ease-in-out infinite; }
+
+/* ── Waveform bars ── */
+@keyframes waveform {
+  0%, 100% { height: 3px; }
+  50%       { height: 20px; }
+}
+
+.waveform-bar {
+  width: 3px;
+  border-radius: 99px;
+  background: #06b6d4;
+  animation: waveform 0.7s ease-in-out infinite;
+  min-height: 3px;
+}
+
+/* ── Shimmer loading ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(124,58,237,0.15) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* ── Slide up appear ── */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up { animation: slide-up 0.35s ease-out forwards; }
+
+/* ── NFT shine ── */
+@keyframes nft-shine {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.nft-shine {
+  background: linear-gradient(105deg, transparent 35%, rgba(168, 85, 247, 0.25) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: nft-shine 3s ease-in-out infinite;
+  pointer-events: none;
 }
